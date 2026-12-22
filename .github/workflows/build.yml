@@ -13,7 +13,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Test frame timing and stream selection
         run: |
           clang -std=c11 -Wall -Wextra -Werror tests/stats.c -o "$RUNNER_TEMP/stats"
@@ -24,7 +24,7 @@ jobs:
           file SimpleFPS.dylib
           xcrun lipo -verify_arch arm64 SimpleFPS.dylib
           xcrun otool -L SimpleFPS.dylib
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: SimpleFPS
           path: SimpleFPS.dylib

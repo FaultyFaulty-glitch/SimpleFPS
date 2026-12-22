@@ -1,0 +1,31 @@
+name: Build SimpleFPS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test frame timing and stream selection
+        run: |
+          clang -std=c11 -Wall -Wextra -Werror tests/stats.c -o "$RUNNER_TEMP/stats"
+          "$RUNNER_TEMP/stats"
+      - name: Compile and verify ARM64 iOS dylib
+        run: |
+          ./build.sh
+          file SimpleFPS.dylib
+          xcrun lipo -verify_arch arm64 SimpleFPS.dylib
+          xcrun otool -L SimpleFPS.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleFPS
+          path: SimpleFPS.dylib
+          if-no-files-found: error

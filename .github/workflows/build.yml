@@ -22,7 +22,7 @@ jobs:
         run: |
           ./build.sh
           file SimpleFPS.dylib
-          xcrun lipo -verify_arch arm64 SimpleFPS.dylib
+          xcrun lipo SimpleFPS.dylib -verify_arch arm64
           xcrun otool -L SimpleFPS.dylib
       - uses: actions/upload-artifact@v6
         with:
